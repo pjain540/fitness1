@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { MessageCircle, X, RotateCcw, ShieldAlert } from "lucide-react";
+import Link from "next/link";
+import { MessageCircle, X, RotateCcw, ShieldAlert, PhoneCall } from "lucide-react";
 import { FITNESS_QA, type QAItem } from "@/data/fitnessQA";
 
 export function FloatingGuideWidget() {
@@ -135,10 +136,19 @@ export function FloatingGuideWidget() {
               ))}
             </div>
 
-            <p className="text-[10px] text-muted-foreground flex items-center gap-1">
-              <ShieldAlert className="h-3 w-3 text-orange shrink-0" />
-              General fitness & diet guidance only.
-            </p>
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <p className="text-[10px] text-muted-foreground flex items-center gap-1">
+                <ShieldAlert className="h-3 w-3 text-orange shrink-0" />
+                General fitness &amp; diet guidance only.
+              </p>
+              <Link
+                href="/contact"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-lime text-lime-fg text-[11px] font-bold hover:brightness-105 transition-all shrink-0"
+              >
+                <PhoneCall className="h-3 w-3" /> Contact Us
+              </Link>
+            </div>
           </div>
         </div>
       )}

@@ -76,4 +76,11 @@ export const FITNESS_QA: QAItem[] = [
     answer:
       "A practical baseline is 35 ml per kg of bodyweight (around 2.5–3.2 liters/day for most adults), plus an extra 500 ml for every hour of intense sweating during training.",
   },
+  {
+    id: "q11",
+    category: "Workouts",
+    question: "Where is FitSphere located & how can I contact you?",
+    answer:
+      "Our flagship studio is at Vijay Nagar, AB Road, Indore, MP 452010 (open daily 5:00 AM – 11:00 PM IST). Call +91 731 402 8910, email hello@fitsphere.ai, or visit the Contact page to book a free studio tour.",
+  },
 ];
