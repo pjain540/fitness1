@@ -13,8 +13,8 @@ import { Input } from "@/components/ui/input";
 const PLANS = [
   {
     name: "Starter",
-    priceMonthly: 19,
-    priceYearly: 15,
+    priceMonthly: 999,
+    priceYearly: 799,
     desc: "Essential gym access & foundational training plans.",
     features: [
       "Full Gym Floor Access",
@@ -26,8 +26,8 @@ const PLANS = [
   },
   {
     name: "Pro",
-    priceMonthly: 39,
-    priceYearly: 31,
+    priceMonthly: 1999,
+    priceYearly: 1599,
     desc: "Unlimited classes, smart tracking & challenges.",
     features: [
       "Everything in Starter",
@@ -39,8 +39,8 @@ const PLANS = [
   },
   {
     name: "Elite AI",
-    priceMonthly: 69,
-    priceYearly: 55,
+    priceMonthly: 3499,
+    priceYearly: 2799,
     desc: "Personalized coaching, nutrition & priority perks.",
     features: [
       "Everything in Pro",
@@ -121,7 +121,7 @@ export default function MembershipPage() {
                 </div>
                 <p className="text-sm text-muted-foreground pt-1">{plan.desc}</p>
                 <p className="text-4xl font-black pt-4">
-                  ${annual ? plan.priceYearly : plan.priceMonthly}
+                  ₹{(annual ? plan.priceYearly : plan.priceMonthly).toLocaleString("en-IN")}
                   <span className="text-sm font-normal text-muted-foreground">/mo</span>
                 </p>
               </CardHeader>

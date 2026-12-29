@@ -110,7 +110,9 @@ export default function TrainersPage() {
 
                   <div className="pt-3 border-t border-border flex items-center justify-between">
                     <div>
-                      <span className="text-xl font-black">${tr.hourlyRate}</span>
+                      <span className="text-xl font-black">
+                        ₹{tr.hourlyRate.toLocaleString("en-IN")}
+                      </span>
                       <span className="text-xs text-muted-foreground">/session</span>
                     </div>
                     <Button

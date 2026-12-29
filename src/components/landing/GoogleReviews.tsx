@@ -31,7 +31,7 @@ const REVIEWS = [
     time: "1 week ago",
     rating: 5,
     avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop",
-    text: "Worth every dollar. Transparent pricing, calibrated Eleiko equipment, and trainers who actually track your progressive overload.",
+    text: "Worth every rupee. Transparent pricing, calibrated Eleiko equipment, and trainers who actually track your progressive overload.",
   },
 ];
 

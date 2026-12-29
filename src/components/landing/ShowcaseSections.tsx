@@ -32,24 +32,24 @@ const PROTOCOL_IMAGES: Record<string, string> = {
 const PLANS = [
   {
     name: "Starter",
-    priceMonthly: 19,
-    priceYearly: 15,
+    priceMonthly: 999,
+    priceYearly: 799,
     desc: "Essential workout logging & nutrition tracking.",
     features: ["Workout Builder & Timer", "Macro & Water Tracker", "Community Feed", "Basic Progress Charts"],
     popular: false,
   },
   {
     name: "Pro",
-    priceMonthly: 39,
-    priceYearly: 31,
+    priceMonthly: 1999,
+    priceYearly: 1599,
     desc: "Full gym access, challenges & smart calendar.",
     features: ["Everything in Starter", "QR Gym Entry & Live Equipment", "All Fitness Challenges & XP", "PDF Analytics Reports"],
     popular: true,
   },
   {
     name: "Elite AI",
-    priceMonthly: 69,
-    priceYearly: 55,
+    priceMonthly: 3499,
+    priceYearly: 2799,
     desc: "Unlimited AI Coach, Form Check & 1-on-1 priority.",
     features: ["Unlimited AI Fitness Coach", "AI Camera Form Assistant", "Comeback Mode Adaptive Engine", "20% Off Trainer Sessions"],
     popular: false,
@@ -277,7 +277,9 @@ export function ShowcaseSections() {
                     ))}
                   </div>
                   <div className="pt-2 flex items-center justify-between border-t border-border">
-                    <span className="font-bold text-sm">${tr.hourlyRate}/hr</span>
+                    <span className="font-bold text-sm">
+                      ₹{tr.hourlyRate.toLocaleString("en-IN")}/hr
+                    </span>
                     <Link href="/trainers">
                       <Button size="sm">Book</Button>
                     </Link>
@@ -528,7 +530,7 @@ export function ShowcaseSections() {
                   </div>
                   <p className="text-sm text-muted-foreground pt-1">{plan.desc}</p>
                   <p className="text-4xl font-black pt-3">
-                    ${annual ? plan.priceYearly : plan.priceMonthly}
+                    ₹{(annual ? plan.priceYearly : plan.priceMonthly).toLocaleString("en-IN")}
                     <span className="text-sm font-normal text-muted-foreground">/mo</span>
                   </p>
                 </CardHeader>
