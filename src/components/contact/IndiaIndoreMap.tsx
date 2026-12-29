@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
 import indiaMap from "@svg-maps/india";
 import { Navigation, Car, Plus, Minus } from "lucide-react";
 
@@ -11,15 +12,25 @@ interface SvgLocation {
 }
 
 export function IndiaIndoreMap() {
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [hoveredState, setHoveredState] = useState<string | null>(null);
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isDark = !mounted || resolvedTheme === "dark";
   const locations = (indiaMap as { locations: SvgLocation[]; viewBox: string }).locations;
 
+  const accentColor = isDark ? "#c8ff00" : "#65a30d";
+  const pinInner = isDark ? "#090a0f" : "#ffffff";
+
   return (
-    <div className="relative flex-1 min-h-[380px] w-full rounded-2xl overflow-hidden border border-border bg-[#0c1018] flex items-center justify-center select-none">
+    <div className="relative flex-1 min-h-[380px] w-full rounded-2xl overflow-hidden border border-border bg-slate-100 dark:bg-[#0c1018] flex items-center justify-center select-none transition-colors duration-300">
       {/* Subtle ambient glow */}
-      <div className="pointer-events-none absolute h-64 w-64 rounded-full bg-lime/12 blur-[90px]" />
+      <div className="pointer-events-none absolute h-64 w-64 rounded-full bg-lime/15 blur-[90px]" />
 
       <svg
         viewBox="0 0 612 696"
@@ -30,20 +41,33 @@ export function IndiaIndoreMap() {
         {locations.map((loc) => {
           const isMP = loc.id === "mp";
           const isHovered = hoveredState === loc.id;
+
+          const fill = isMP
+            ? isDark
+              ? "rgba(200, 255, 0, 0.22)"
+              : "rgba(132, 204, 22, 0.28)"
+            : isHovered
+            ? isDark
+              ? "#283548"
+              : "#cbd5e1"
+            : isDark
+            ? "#1b2434"
+            : "#e2e8f0";
+
+          const stroke = isMP
+            ? accentColor
+            : isDark
+            ? "#475569"
+            : "#94a3b8";
+
           return (
             <path
               key={loc.id}
               d={loc.path}
               onMouseEnter={() => setHoveredState(loc.id)}
               onMouseLeave={() => setHoveredState(null)}
-              fill={
-                isMP
-                  ? "rgba(200, 255, 0, 0.22)"
-                  : isHovered
-                  ? "#283548"
-                  : "#1b2434"
-              }
-              stroke={isMP ? "#c8ff00" : "#475569"}
+              fill={fill}
+              stroke={stroke}
               strokeWidth={isMP ? 1.8 : 0.7}
               className="transition-colors duration-200 cursor-pointer"
             >
@@ -54,15 +78,15 @@ export function IndiaIndoreMap() {
 
         {/* Indore, MP Pin */}
         <g transform="translate(178, 372)">
-          <circle cx="0" cy="0" r="24" fill="#c8ff00" fillOpacity="0.22" />
-          <circle cx="0" cy="0" r="12" fill="#c8ff00" fillOpacity="0.38" />
+          <circle cx="0" cy="0" r="24" fill={accentColor} fillOpacity="0.22" />
+          <circle cx="0" cy="0" r="12" fill={accentColor} fillOpacity="0.38" />
           <path
             d="M0 -24 C-10 -24 -18 -15 -18 -6 C-18 8 0 22 0 22 C0 22 18 8 18 -6 C18 -15 10 -24 0 -24 Z"
-            fill="#c8ff00"
-            stroke="#090a0f"
+            fill={accentColor}
+            stroke={pinInner}
             strokeWidth="2.5"
           />
-          <circle cx="0" cy="-6" r="5" fill="#090a0f" />
+          <circle cx="0" cy="-6" r="5" fill={pinInner} />
         </g>
 
         {/* Indore Callout */}
@@ -73,14 +97,26 @@ export function IndiaIndoreMap() {
             width="148"
             height="42"
             rx="8"
-            fill="#0f172a"
-            stroke="#c8ff00"
+            fill={isDark ? "#0f172a" : "#ffffff"}
+            stroke={accentColor}
             strokeWidth="1.4"
           />
-          <text x="12" y="17" fill="#c8ff00" fontSize="12" fontWeight="800">
+          <text
+            x="12"
+            y="17"
+            fill={isDark ? "#c8ff00" : "#4d7c0f"}
+            fontSize="12"
+            fontWeight="800"
+          >
             INDORE, MP
           </text>
-          <text x="12" y="33" fill="#e2e8f0" fontSize="10.5" fontWeight="500">
+          <text
+            x="12"
+            y="33"
+            fill={isDark ? "#e2e8f0" : "#334155"}
+            fontSize="10.5"
+            fontWeight="500"
+          >
             FitSphere Flagship Studio
           </text>
         </g>

@@ -289,16 +289,16 @@ export function ShowcaseSections() {
         </div>
       </section>
 
-      {/* Interactive Community Challenges with Moving Background Image & Overlay */}
-      <section className="relative overflow-hidden py-20 border-t border-border">
+      {/* Interactive Community Challenges with Theme-Aware Moving Background & Overlay */}
+      <section className="relative overflow-hidden py-20 border-t border-border bg-background text-foreground">
         <motion.img
           src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600&h=900&fit=crop"
-          alt="Athletes training"
-          animate={{ scale: [1, 1.1, 1], x: [0, -24, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-25 dark:opacity-30"
+          alt="Athletes training in gym"
+          animate={{ scale: [1, 1.12, 1], x: [0, -28, 0] }}
+          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-40 dark:opacity-90"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background via-background/75 to-background" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/75 via-white/55 to-white/80 dark:from-black/80 dark:via-black/65 dark:to-black/85" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 relative z-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -321,7 +321,7 @@ export function ShowcaseSections() {
                   size="sm"
                   variant={challengeFilter === freq ? "default" : "outline"}
                   onClick={() => setChallengeFilter(freq)}
-                  className="capitalize"
+                  className="capitalize bg-card/80 backdrop-blur-sm"
                 >
                   {freq}
                 </Button>
@@ -330,8 +330,8 @@ export function ShowcaseSections() {
           </div>
 
           <div className="grid lg:grid-cols-12 gap-6 items-stretch">
-            {/* Left: Interactive Horizontal Challenge Tracks (No Boxy Cards) */}
-            <div className="lg:col-span-8 divide-y divide-border rounded-3xl border border-border bg-card/60 backdrop-blur-md overflow-hidden">
+            {/* Left: Interactive Horizontal Challenge Tracks */}
+            <div className="lg:col-span-8 divide-y divide-border rounded-3xl border border-border bg-card/75 dark:bg-black/60 backdrop-blur-md overflow-hidden shadow-lg">
               {filteredChallenges.map((ch) => {
                 const pct = Math.min(100, Math.round((ch.progress / ch.target) * 100));
                 const completed = ch.progress >= ch.target;
@@ -431,7 +431,7 @@ export function ShowcaseSections() {
             </div>
 
             {/* Right: Live XP & Badge Vault Panel */}
-            <div className="lg:col-span-4 rounded-3xl border border-border bg-gradient-to-br from-card via-card to-lime/10 p-6 flex flex-col justify-between space-y-6 transition-all duration-300 hover:-translate-y-1 hover:border-lime/50 hover:shadow-xl">
+            <div className="lg:col-span-4 rounded-3xl border border-border bg-card/80 dark:bg-black/65 backdrop-blur-md p-6 flex flex-col justify-between space-y-6 shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-lime/50 hover:shadow-xl">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
