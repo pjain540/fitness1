@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { MessageCircle, X, RotateCcw, ShieldAlert, PhoneCall } from "lucide-react";
 import { FITNESS_QA, type QAItem } from "@/data/fitnessQA";
 
@@ -153,15 +154,31 @@ export function FloatingGuideWidget() {
         </div>
       )}
 
-      {/* Floating Launcher Button */}
-      <button
-        type="button"
-        onClick={() => setOpen(!open)}
-        aria-label="Open FitSphere Guide"
-        className="h-14 w-14 rounded-full bg-lime text-lime-fg shadow-xl lime-glow flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer"
-      >
-        {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
-      </button>
+      {/* Floating Launcher Button with Slow Blink / Pulse Highlight */}
+      <div className="relative">
+        {!open && (
+          <motion.span
+            animate={{ scale: [1, 1.55], opacity: [0.55, 0] }}
+            transition={{ duration: 2.8, repeat: Infinity, ease: "easeOut" }}
+            className="pointer-events-none absolute inset-0 rounded-full bg-lime/60"
+          />
+        )}
+        <button
+          type="button"
+          onClick={() => setOpen(!open)}
+          aria-label="Open FitSphere Guide"
+          className="relative h-14 w-14 rounded-full bg-lime text-lime-fg shadow-xl lime-glow flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+        >
+          {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
+          {!open && (
+            <motion.span
+              animate={{ opacity: [1, 0.35, 1] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -top-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-orange border-2 border-background"
+            />
+          )}
+        </button>
+      </div>
     </div>
   );
 }
