@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   Check,
   Star,
@@ -12,12 +13,15 @@ import {
   Dumbbell,
   Clock,
   Flame,
+  Award,
+  Zap,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { INITIAL_ROUTINES, TRAINERS, INITIAL_CHALLENGES, EXERCISES } from "@/data/mockData";
+import { Progress } from "@/components/ui/progress";
 
 const PROTOCOL_IMAGES: Record<string, string> = {
   "rt-1": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=800&h=500&fit=crop",
@@ -70,20 +74,45 @@ const FAQS = [
 export function ShowcaseSections() {
   const [annual, setAnnual] = useState(true);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
   const [activeProtocolId, setActiveProtocolId] = useState(INITIAL_ROUTINES[0].id);
+  const [challengeFilter, setChallengeFilter] = useState<string>("all");
+  const [challenges, setChallenges] = useState(INITIAL_CHALLENGES);
+  const [earnedXp, setEarnedXp] = useState(0);
+
+  const toggleJoinChallenge = (id: string) => {
+    setChallenges((prev) =>
+      prev.map((c) =>
+        c.id === id
+          ? {
+              ...c,
+              joined: !c.joined,
+              participantsCount: c.joined ? c.participantsCount - 1 : c.participantsCount + 1,
+            }
+          : c
+      )
+    );
+  };
+
+  const logChallengeStep = (id: string) => {
+    setChallenges((prev) =>
+      prev.map((c) => {
+        if (c.id !== id || c.progress >= c.target) return c;
+        const step = c.metric === "ml" ? 250 : 1;
+        const nextProgress = Math.min(c.target, c.progress + step);
+        if (nextProgress >= c.target) {
+          setEarnedXp((xp) => xp + c.xpReward);
+        }
+        return { ...c, progress: nextProgress };
+      })
+    );
+  };
+
+  const filteredChallenges = challenges.filter(
+    (c) => challengeFilter === "all" || c.frequency === challengeFilter
+  );
 
   const activeProtocol =
     INITIAL_ROUTINES.find((r) => r.id === activeProtocolId) ?? INITIAL_ROUTINES[0];
-
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (email.includes("@")) {
-      setSubscribed(true);
-      setEmail("");
-    }
-  };
 
   return (
     <>
@@ -260,40 +289,198 @@ export function ShowcaseSections() {
         </div>
       </section>
 
-      {/* Upcoming Challenges */}
-      <section className="py-20 border-t border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+      {/* Interactive Community Challenges with Moving Background Image & Overlay */}
+      <section className="relative overflow-hidden py-20 border-t border-border">
+        <motion.img
+          src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600&h=900&fit=crop"
+          alt="Athletes training"
+          animate={{ scale: [1, 1.1, 1], x: [0, -24, 0] }}
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-25 dark:opacity-30"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background via-background/75 to-background" />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8 relative z-10">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-2">
-              <Badge variant="default">GAMIFICATION</Badge>
+              <div className="flex items-center gap-2">
+                <Badge variant="default">GAMIFICATION</Badge>
+                {earnedXp > 0 && (
+                  <Badge variant="orange">+{earnedXp} XP Earned!</Badge>
+                )}
+              </div>
               <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
                 Live Community Challenges
               </h2>
             </div>
-            <Link href="/membership">
-              <Button variant="outline">
-                Join Challenges <Trophy className="h-4 w-4" />
-              </Button>
-            </Link>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {(["all", "daily", "weekly", "monthly"] as const).map((freq) => (
+                <Button
+                  key={freq}
+                  size="sm"
+                  variant={challengeFilter === freq ? "default" : "outline"}
+                  onClick={() => setChallengeFilter(freq)}
+                  className="capitalize"
+                >
+                  {freq}
+                </Button>
+              ))}
+            </div>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {INITIAL_CHALLENGES.map((ch) => (
-              <Card key={ch.id} className="p-5 space-y-3">
-                <div className="flex justify-between items-center">
-                  <Badge variant="cyan" className="capitalize">
-                    {ch.frequency}
-                  </Badge>
-                  <span className="text-xs font-bold text-lime">
-                    +{ch.xpReward} XP
+
+          <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+            {/* Left: Interactive Horizontal Challenge Tracks (No Boxy Cards) */}
+            <div className="lg:col-span-8 divide-y divide-border rounded-3xl border border-border bg-card/60 backdrop-blur-md overflow-hidden">
+              {filteredChallenges.map((ch) => {
+                const pct = Math.min(100, Math.round((ch.progress / ch.target) * 100));
+                const completed = ch.progress >= ch.target;
+                const radius = 22;
+                const circumference = 2 * Math.PI * radius;
+                const strokeDashoffset = circumference - (pct / 100) * circumference;
+
+                return (
+                  <div
+                    key={ch.id}
+                    className={`group p-5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 transition-all duration-300 hover:pl-7 ${
+                      completed
+                        ? "bg-emerald-500/5 hover:bg-emerald-500/10"
+                        : ch.joined
+                        ? "hover:bg-lime/10"
+                        : "hover:bg-muted/60"
+                    }`}
+                  >
+                    <div className="flex items-center gap-4 min-w-0">
+                      {/* Circular SVG Progress Ring */}
+                      <div className="relative h-14 w-14 shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
+                        <svg className="h-14 w-14 -rotate-90" viewBox="0 0 56 56">
+                          <circle
+                            cx="28"
+                            cy="28"
+                            r={radius}
+                            fill="none"
+                            stroke="var(--muted)"
+                            strokeWidth="5"
+                          />
+                          <circle
+                            cx="28"
+                            cy="28"
+                            r={radius}
+                            fill="none"
+                            stroke={completed ? "#10b981" : "var(--accent-lime)"}
+                            strokeWidth="5"
+                            strokeLinecap="round"
+                            strokeDasharray={circumference}
+                            strokeDashoffset={strokeDashoffset}
+                            className="transition-all duration-500"
+                          />
+                        </svg>
+                        <span className="absolute text-[11px] font-black">{pct}%</span>
+                      </div>
+
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Badge variant="cyan" className="capitalize text-[10px]">
+                            {ch.frequency} • {ch.endsIn}
+                          </Badge>
+                          <span className="text-xs font-black text-lime">
+                            +{ch.xpReward} XP
+                          </span>
+                          <span className="text-[11px] text-muted-foreground">
+                            • {ch.participantsCount.toLocaleString()} joined
+                          </span>
+                        </div>
+                        <h3 className="font-bold text-base truncate transition-colors group-hover:text-lime">
+                          {ch.title}
+                        </h3>
+                        <p className="text-xs text-muted-foreground line-clamp-1">
+                          {ch.description} ({ch.progress}/{ch.target} {ch.metric})
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0 ml-auto">
+                      {completed ? (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-500 text-xs font-bold">
+                          <Award className="h-3.5 w-3.5" /> {ch.badgeName}
+                        </span>
+                      ) : (
+                        <>
+                          <Button
+                            size="sm"
+                            variant={ch.joined ? "secondary" : "default"}
+                            onClick={() => toggleJoinChallenge(ch.id)}
+                          >
+                            {ch.joined ? "Joined ✓" : "Join"}
+                          </Button>
+                          {ch.joined && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => logChallengeStep(ch.id)}
+                            >
+                              +{ch.metric === "ml" ? "250ml" : "1"}
+                            </Button>
+                          )}
+                        </>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Right: Live XP & Badge Vault Panel */}
+            <div className="lg:col-span-4 rounded-3xl border border-border bg-gradient-to-br from-card via-card to-lime/10 p-6 flex flex-col justify-between space-y-6 transition-all duration-300 hover:-translate-y-1 hover:border-lime/50 hover:shadow-xl">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    Live Arena Vault
                   </span>
+                  <Trophy className="h-5 w-5 text-lime" />
                 </div>
-                <h3 className="font-bold">{ch.title}</h3>
-                <p className="text-xs text-muted-foreground">{ch.description}</p>
-                <p className="text-xs font-medium text-muted-foreground">
-                  {ch.participantsCount.toLocaleString()} athletes joined
-                </p>
-              </Card>
-            ))}
+
+                <div className="p-4 rounded-2xl bg-muted/50 border border-border flex items-center justify-between">
+                  <div>
+                    <p className="text-xs text-muted-foreground">Session XP</p>
+                    <p className="text-3xl font-black text-lime">
+                      {(4850 + earnedXp).toLocaleString()}
+                    </p>
+                  </div>
+                  <div className="h-11 w-11 rounded-2xl bg-lime text-lime-fg flex items-center justify-center font-black">
+                    <Zap className="h-5 w-5" />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                    Challenge Badges
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {challenges.map((ch) => {
+                      const unlocked = ch.progress >= ch.target;
+                      return (
+                        <span
+                          key={ch.id}
+                          className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 hover:scale-105 ${
+                            unlocked
+                              ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-500"
+                              : "bg-muted/40 border-border text-muted-foreground opacity-60 hover:opacity-100"
+                          }`}
+                        >
+                          {unlocked ? "🏆 " : "🔒 "}
+                          {ch.badgeName}
+                        </span>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-xs text-muted-foreground pt-3 border-t border-border">
+                Tip: Tap <span className="font-semibold text-foreground">+1</span> on any joined challenge to fill its ring and unlock its badge.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -369,16 +556,19 @@ export function ShowcaseSections() {
         </div>
       </section>
 
-      {/* FAQ & Newsletter */}
+      {/* FAQ & Studio Image Collage */}
       <section className="py-20 border-t border-border">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10">
-          <div className="space-y-4">
-            <h2 className="text-2xl font-black">Frequently Asked Questions</h2>
-            <div className="space-y-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-6 space-y-4">
+            <Badge variant="default">GOT QUESTIONS?</Badge>
+            <h2 className="text-3xl font-black tracking-tight">
+              Frequently Asked Questions
+            </h2>
+            <div className="space-y-3 pt-2">
               {FAQS.map((item, idx) => (
                 <div
                   key={item.q}
-                  className="rounded-2xl border border-border bg-card p-4"
+                  className="rounded-2xl border border-border bg-card p-4 transition-all duration-200 hover:border-lime/50"
                 >
                   <button
                     type="button"
@@ -388,7 +578,7 @@ export function ShowcaseSections() {
                     {item.q}
                     <ChevronDown
                       className={`h-4 w-4 transition-transform ${
-                        openFaq === idx ? "rotate-180" : ""
+                        openFaq === idx ? "rotate-180 text-lime" : ""
                       }`}
                     />
                   </button>
@@ -402,29 +592,58 @@ export function ShowcaseSections() {
             </div>
           </div>
 
-          <Card className="p-6 flex flex-col justify-center space-y-4 bg-muted/40">
-            <Mail className="h-8 w-8 text-lime" />
-            <h3 className="text-xl font-black">Weekly Performance Brief</h3>
-            <p className="text-sm text-muted-foreground">
-              Get evidence-based training protocols, high-protein recipes, and FitSphere feature drops.
-            </p>
-            {subscribed ? (
-              <div className="p-3 rounded-xl bg-emerald-500/15 text-emerald-500 text-sm font-semibold">
-                You&apos;re subscribed! Welcome to FitSphere Insider.
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="flex gap-2">
-                <Input
-                  type="email"
-                  required
-                  placeholder="you@domain.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+          {/* Right: Asymmetric Bento Image Collage */}
+          <div className="lg:col-span-6 grid grid-cols-2 gap-4">
+            <div className="space-y-4">
+              <div className="group relative h-56 rounded-2xl overflow-hidden border border-border">
+                <img
+                  src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&h=600&fit=crop"
+                  alt="Strength Floor"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <Button type="submit">Join</Button>
-              </form>
-            )}
-          </Card>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3 text-xs font-bold text-white">
+                  Strength Floor
+                </span>
+              </div>
+              <div className="group relative h-40 rounded-2xl overflow-hidden border border-border">
+                <img
+                  src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=700&h=500&fit=crop"
+                  alt="Recovery Lounge"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3 text-xs font-bold text-lime">
+                  Mobility &amp; Recovery
+                </span>
+              </div>
+            </div>
+
+            <div className="space-y-4 pt-6">
+              <div className="group relative h-40 rounded-2xl overflow-hidden border border-border">
+                <img
+                  src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=700&h=500&fit=crop"
+                  alt="HIIT Turf"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3 text-xs font-bold text-orange">
+                  Conditioning Turf
+                </span>
+              </div>
+              <div className="group relative h-56 rounded-2xl overflow-hidden border border-border">
+                <img
+                  src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=700&h=600&fit=crop"
+                  alt="1-on-1 Coaching"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
+                <span className="absolute bottom-3 left-3 text-xs font-bold text-white">
+                  1-on-1 Coaching
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </>
