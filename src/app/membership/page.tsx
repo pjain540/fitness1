@@ -73,7 +73,7 @@ export default function MembershipPage() {
       <PageBanner
         badge="MEMBERSHIP PLANS"
         titlePrefix="Simple, Transparent"
-        rotatingWords={["Pricing", "Memberships", "Plans"]}
+        rotatingWords={["Pricing", "Plans"]}
         title=""
         description="No hidden initiation fees. Pause or switch tiers anytime."
         rightSlot={
