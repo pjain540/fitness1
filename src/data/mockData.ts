@@ -269,7 +269,7 @@ export const EXERCISES: Exercise[] = [
       "Pause 1 second at peak contraction.",
     ],
     formCues: ["Thumbs point back", "Upper back stays tight"],
-    videoThumbnail: "/images/trainer-3.jpg",
+    videoThumbnail: "/images/gym-coaching.jpg",
     defaultSets: 3,
     defaultReps: "15",
     defaultRestSec: 45,

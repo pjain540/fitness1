@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Utensils, ShieldAlert, RefreshCw, Sparkles, RotateCcw, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { Utensils, ShieldAlert, RefreshCw, RotateCcw, MessageCircle, Send, PhoneCall } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageBanner } from "@/components/layout/PageBanner";
@@ -10,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Tabs } from "@/components/ui/tabs";
-import { FITNESS_QA, type QAItem } from "@/data/fitnessQA";
+import { FITNESS_QA, findFitnessAnswer, type QAItem } from "@/data/fitnessQA";
 
 type DietGoal = "fat_loss" | "muscle_gain" | "maintenance";
 type DietPref = "balanced" | "high_protein" | "vegetarian" | "vegan" | "keto";
@@ -66,13 +67,14 @@ export default function PlannerPage() {
   const [generatedPlan, setGeneratedPlan] = useState<GeneratedMeal[]>(MEAL_TEMPLATES.balanced);
 
   const [qaCategory, setQaCategory] = useState<string>("All");
+  const [qaInput, setQaInput] = useState("");
   const [chatHistory, setChatHistory] = useState<
-    { id: string; role: "user" | "guide"; text: string }[]
+    { id: string; role: "user" | "guide"; text: string; showContactLink?: boolean }[]
   >([
     {
       id: "welcome",
       role: "guide",
-      text: "Hi! I'm your FitSphere Smart Guide. Pick any topic or question below to get instant, structured fitness and diet guidance.",
+      text: "Hi! I'm your FitSphere Smart Guide. Ask a question below or type your own query.",
     },
   ]);
   const chatEndRef = useRef<HTMLDivElement | null>(null);
@@ -85,8 +87,30 @@ export default function PlannerPage() {
     setChatHistory((prev) => [
       ...prev,
       { id: `u-${Date.now()}`, role: "user", text: item.question },
-      { id: `g-${Date.now() + 1}`, role: "guide", text: item.answer },
+      {
+        id: `g-${Date.now() + 1}`,
+        role: "guide",
+        text: item.answer,
+        showContactLink: item.id === "q11",
+      },
     ]);
+  };
+
+  const handleSendCustom = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!qaInput.trim()) return;
+    const reply = findFitnessAnswer(qaInput);
+    setChatHistory((prev) => [
+      ...prev,
+      { id: `u-${Date.now()}`, role: "user", text: qaInput },
+      {
+        id: `g-${Date.now() + 1}`,
+        role: "guide",
+        text: reply.text,
+        showContactLink: reply.showContactLink,
+      },
+    ]);
+    setQaInput("");
   };
 
   const scaleFactor =
@@ -291,13 +315,21 @@ export default function PlannerPage() {
                   className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                    className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed space-y-2.5 ${
                       msg.role === "user"
                         ? "bg-lime text-lime-fg font-semibold rounded-br-sm"
                         : "bg-muted border border-border text-foreground rounded-bl-sm"
                     }`}
                   >
-                    {msg.text}
+                    <p>{msg.text}</p>
+                    {msg.showContactLink && (
+                      <Link
+                        href="/contact"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lime text-lime-fg text-xs font-bold hover:brightness-105 transition-all"
+                      >
+                        <PhoneCall className="h-3.5 w-3.5" /> Go to Contact Page
+                      </Link>
+                    )}
                   </div>
                 </div>
               ))}
@@ -340,6 +372,18 @@ export default function PlannerPage() {
                   </button>
                 ))}
               </div>
+
+              <form onSubmit={handleSendCustom} className="flex gap-2 pt-1">
+                <Input
+                  value={qaInput}
+                  onChange={(e) => setQaInput(e.target.value)}
+                  placeholder="Type your fitness, diet, or studio question..."
+                  className="h-10 bg-card"
+                />
+                <Button type="submit" size="default">
+                  <Send className="h-4 w-4" /> Send
+                </Button>
+              </form>
 
               <p className="text-[11px] text-muted-foreground flex items-center gap-1.5 pt-1">
                 <ShieldAlert className="h-3.5 w-3.5 text-orange shrink-0" />

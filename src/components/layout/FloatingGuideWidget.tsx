@@ -3,19 +3,20 @@
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { MessageCircle, X, RotateCcw, ShieldAlert, PhoneCall } from "lucide-react";
-import { FITNESS_QA, type QAItem } from "@/data/fitnessQA";
+import { MessageCircle, X, RotateCcw, ShieldAlert, PhoneCall, Send } from "lucide-react";
+import { FITNESS_QA, findFitnessAnswer, type QAItem } from "@/data/fitnessQA";
 
 export function FloatingGuideWidget() {
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<string>("All");
+  const [input, setInput] = useState("");
   const [messages, setMessages] = useState<
-    { id: string; role: "user" | "guide"; text: string }[]
+    { id: string; role: "user" | "guide"; text: string; showContactLink?: boolean }[]
   >([
     {
       id: "welcome",
       role: "guide",
-      text: "Hi! Need quick diet or workout answers? Tap any question below.",
+      text: "Hi! Need quick diet or workout answers? Tap a question or type below.",
     },
   ]);
 
@@ -35,8 +36,30 @@ export function FloatingGuideWidget() {
     setMessages((prev) => [
       ...prev,
       { id: `u-${Date.now()}`, role: "user", text: item.question },
-      { id: `g-${Date.now() + 1}`, role: "guide", text: item.answer },
+      {
+        id: `g-${Date.now() + 1}`,
+        role: "guide",
+        text: item.answer,
+        showContactLink: item.id === "q11",
+      },
     ]);
+  };
+
+  const handleSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!input.trim()) return;
+    const reply = findFitnessAnswer(input);
+    setMessages((prev) => [
+      ...prev,
+      { id: `u-${Date.now()}`, role: "user", text: input },
+      {
+        id: `g-${Date.now() + 1}`,
+        role: "guide",
+        text: reply.text,
+        showContactLink: reply.showContactLink,
+      },
+    ]);
+    setInput("");
   };
 
   return (
@@ -92,13 +115,22 @@ export function FloatingGuideWidget() {
                 className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
+                  className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed space-y-2 ${
                     m.role === "user"
                       ? "bg-lime text-lime-fg font-semibold rounded-br-sm"
                       : "bg-muted border border-border rounded-bl-sm"
                   }`}
                 >
-                  {m.text}
+                  <p>{m.text}</p>
+                  {m.showContactLink && (
+                    <Link
+                      href="/contact"
+                      onClick={() => setOpen(false)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-lime text-lime-fg text-[11px] font-bold hover:brightness-105"
+                    >
+                      <PhoneCall className="h-3 w-3" /> Contact Page
+                    </Link>
+                  )}
                 </div>
               </div>
             ))}
@@ -136,6 +168,23 @@ export function FloatingGuideWidget() {
                 </button>
               ))}
             </div>
+
+            <form onSubmit={handleSend} className="flex gap-1.5">
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Type your question..."
+                className="flex-1 h-9 rounded-xl border border-border bg-card px-3 text-xs focus:outline-none focus:ring-2 focus:ring-lime/50"
+              />
+              <button
+                type="submit"
+                aria-label="Send message"
+                className="h-9 px-3 rounded-xl bg-lime text-lime-fg flex items-center justify-center font-bold text-xs cursor-pointer hover:brightness-105"
+              >
+                <Send className="h-3.5 w-3.5" />
+              </button>
+            </form>
 
             <div className="flex items-center justify-between gap-2 pt-1">
               <p className="text-[10px] text-muted-foreground flex items-center gap-1">

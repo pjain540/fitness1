@@ -84,3 +84,51 @@ export const FITNESS_QA: QAItem[] = [
       "Our flagship studio is at Vijay Nagar, AB Road, Indore, MP 452010 (open daily 5:00 AM – 11:00 PM IST). Call +91 731 402 8910, email hello@fitsphere.ai, or visit the Contact page to book a free studio tour.",
   },
 ];
+
+const KEYWORD_RULES: { keywords: string[]; qaId?: string; customAnswer?: string; showContactLink?: boolean }[] = [
+  { keywords: ["lose", "5 kg", "fat", "weight loss", "slim"], qaId: "q1" },
+  { keywords: ["how much protein", "protein need", "daily protein"], qaId: "q2" },
+  { keywords: ["veg", "vegetarian", "paneer", "tofu"], qaId: "q3" },
+  { keywords: ["before", "after", "pre", "post"], qaId: "q4" },
+  { keywords: ["whey", "powder", "supplement"], qaId: "q5" },
+  { keywords: ["squat", "rack", "busy", "alternative", "replace"], qaId: "q6" },
+  { keywords: ["beginner", "days", "week", "start"], qaId: "q7" },
+  { keywords: ["plateau", "stop dropping", "stuck"], qaId: "q8" },
+  { keywords: ["rest", "recovery", "sore", "sleep"], qaId: "q9" },
+  { keywords: ["water", "drink", "hydration"], qaId: "q10" },
+  { keywords: ["contact", "location", "address", "indore", "phone", "call", "email", "hours", "timing"], qaId: "q11", showContactLink: true },
+  {
+    keywords: ["price", "cost", "fee", "membership", "plan", "charges"],
+    customAnswer:
+      "Our plans start at ₹999/mo (Starter), ₹1,999/mo (Pro), and ₹3,499/mo (Elite), with 20% savings on annual plans. Contact us for a free studio tour!",
+    showContactLink: true,
+  },
+];
+
+export function findFitnessAnswer(query: string): {
+  text: string;
+  showContactLink?: boolean;
+} {
+  const q = query.toLowerCase().trim();
+  const exact = FITNESS_QA.find((item) => item.question.toLowerCase() === q);
+  if (exact) {
+    return { text: exact.answer, showContactLink: exact.id === "q11" };
+  }
+
+  for (const rule of KEYWORD_RULES) {
+    if (rule.keywords.some((kw) => q.includes(kw))) {
+      if (rule.customAnswer) {
+        return { text: rule.customAnswer, showContactLink: rule.showContactLink };
+      }
+      const found = FITNESS_QA.find((item) => item.id === rule.qaId);
+      if (found) {
+        return { text: found.answer, showContactLink: rule.showContactLink };
+      }
+    }
+  }
+
+  return {
+    text: "I don't have an exact answer for that yet, but our Indore team can help! Call +91 731 402 8910, email hello@fitsphere.ai (Vijay Nagar, AB Road, Indore • 5 AM–11 PM), or visit our Contact page.",
+    showContactLink: true,
+  };
+}
