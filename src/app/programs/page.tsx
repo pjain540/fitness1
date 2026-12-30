@@ -137,7 +137,7 @@ export default function ProgramsPage() {
                   alt={ex.name}
                   className="h-44 w-full object-cover object-top"
                 />
-                <CardContent className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                <CardContent className="p-3.5 sm:p-4 pt-3.5 sm:pt-4 flex-1 flex flex-col justify-between space-y-3">
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
                       <Badge variant="secondary" className="capitalize">
@@ -168,35 +168,44 @@ export default function ProgramsPage() {
 
         {/* Modal */}
         {selectedEx && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-            <Card className="max-w-lg w-full p-6 space-y-4">
-              <div className="flex justify-between items-start">
+          <div
+            onClick={() => setSelectedEx(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm"
+          >
+            <Card
+              onClick={(e) => e.stopPropagation()}
+              className="max-w-2xl w-full p-4 sm:p-5 space-y-4 max-h-[90vh] overflow-y-auto"
+            >
+              <div className="flex justify-between items-start gap-4">
                 <div>
                   <Badge variant="default" className="capitalize">
                     {selectedEx.muscleGroup.replace("_", " ")}
                   </Badge>
-                  <h3 className="text-xl font-black mt-2">{selectedEx.name}</h3>
+                  <h3 className="text-2xl font-black mt-2">{selectedEx.name}</h3>
+                  <p className="text-xs text-muted-foreground capitalize mt-0.5">
+                    {selectedEx.equipment.replace("_", " ")} • {selectedEx.difficulty} • {selectedEx.defaultSets} sets × {selectedEx.defaultReps}
+                  </p>
                 </div>
-                <Button variant="ghost" size="sm" onClick={() => setSelectedEx(null)}>
+                <Button variant="outline" size="sm" onClick={() => setSelectedEx(null)}>
                   Close
                 </Button>
               </div>
               <img
                 src={selectedEx.videoThumbnail}
                 alt={selectedEx.name}
-                className="h-44 w-full object-cover rounded-xl"
+                className="h-64 sm:h-72 w-full object-cover object-top rounded-2xl border border-border"
               />
               <div className="space-y-2">
                 <p className="text-xs font-bold uppercase text-muted-foreground">
                   Execution Steps
                 </p>
-                <ul className="list-disc pl-5 text-sm space-y-1">
+                <ul className="list-disc pl-5 text-sm space-y-1.5">
                   {selectedEx.instructions.map((step) => (
                     <li key={step}>{step}</li>
                   ))}
                 </ul>
               </div>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {selectedEx.formCues.map((cue) => (
                   <Badge key={cue} variant="cyan">
                     {cue}

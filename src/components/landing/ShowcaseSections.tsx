@@ -145,13 +145,13 @@ export function ShowcaseSections() {
                     onClick={() => setActiveProtocolId(rt.id)}
                     className={`w-full text-left p-5 rounded-2xl border transition-all cursor-pointer flex items-start gap-4 ${
                       isActive
-                        ? "border-lime bg-lime/10 shadow-md"
+                        ? "border-lime bg-lime/15 dark:bg-lime/10 shadow-md"
                         : "border-border bg-card hover:bg-muted/50"
                     }`}
                   >
                     <span
                       className={`text-2xl font-black leading-none ${
-                        isActive ? "text-lime" : "text-muted-foreground/50"
+                        isActive ? "text-lime-700 dark:text-lime" : "text-muted-foreground/50"
                       }`}
                     >
                       0{idx + 1}
@@ -182,12 +182,14 @@ export function ShowcaseSections() {
                 alt={activeProtocol.title}
                 className="absolute inset-0 w-full h-full object-cover object-top transition-all duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/15" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/70 to-black/35" />
 
               <div className="relative z-10 p-6 sm:p-8 space-y-5">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="orange">{activeProtocol.category}</Badge>
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-sm text-white text-xs font-semibold capitalize">
+                  <span className="inline-flex items-center rounded-full bg-orange text-white px-2.5 py-0.5 text-xs font-semibold">
+                    {activeProtocol.category}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-black/60 backdrop-blur-sm text-white text-xs font-semibold capitalize border border-white/15">
                     {activeProtocol.difficulty}
                   </span>
                 </div>
