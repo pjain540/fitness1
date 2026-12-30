@@ -79,7 +79,7 @@ export default function TrainersPage() {
                   alt={tr.name}
                   className="sm:col-span-5 h-64 sm:h-full w-full object-cover object-top"
                 />
-                <CardContent className="sm:col-span-7 p-6 flex flex-col justify-between space-y-4">
+                <CardContent className="sm:col-span-7 p-5 sm:p-6 pt-5 sm:pt-6 flex flex-col justify-between space-y-4">
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
                       <h2 className="font-bold text-xl">{tr.name}</h2>

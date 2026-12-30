@@ -67,7 +67,7 @@ export default function ContactPage() {
         <PageBanner
           badge="VISIT & CONNECT"
           titlePrefix="Visit FitSphere"
-          rotatingWords={["Flagship Studio", "Indore Hub", "Training Center"]}
+          rotatingWords={["Studio", "Indore"]}
           title=""
           description="Book a complimentary studio tour, meet our coaching team, or send us a direct message."
           rightSlot={
