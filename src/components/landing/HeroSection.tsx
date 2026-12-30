@@ -16,8 +16,7 @@ const STATS = [
 
 const ROTATING_WORDS = ["TRANSFORM", "DOMINATE", "OUTPERFORM"];
 
-const HERO_IMG =
-  "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&h=1100&fit=crop";
+const HERO_IMG = "/images/hero-indian-gym.jpg";
 
 const TILES = Array.from({ length: 16 }, (_, idx) => {
   const row = Math.floor(idx / 4);
@@ -68,7 +67,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="lg:col-span-7 space-y-7"
+          className="lg:col-span-6 space-y-7"
         >
           {/* Trust Pill */}
           <motion.div
@@ -109,7 +108,7 @@ export function HeroSection() {
           </h1>
 
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-            Experience Olympic-grade strength floors, certified 1-on-1 coaches,
+            Experience a dedicated strength-building floor, certified 1-on-1 coaches,
             custom diet planning, and a results-driven community built to keep you consistent.
           </p>
 
@@ -148,7 +147,7 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        <div className="lg:col-span-5 relative">
+        <div className="lg:col-span-6 relative">
           {/* Floating animated PR badge */}
           <motion.div
             animate={{ y: [0, -8, 0] }}
@@ -158,14 +157,14 @@ export function HeroSection() {
             <Zap className="h-4 w-4" /> +20 kg Squat PR
           </motion.div>
 
-          {/* 16-Tile Shatter & Reassemble Image Frame */}
+          {/* 16-Tile Shatter & Reassemble Image Frame (Large, zero-distortion object-cover) */}
           <div
             onClick={() => {
               setShattered(true);
               setTimeout(() => setShattered(false), 750);
             }}
             title="Click to shatter & reassemble"
-            className="relative rounded-3xl overflow-hidden border border-border bg-card shadow-2xl h-[480px] cursor-pointer"
+            className="relative rounded-3xl overflow-hidden border border-border bg-card shadow-2xl h-[420px] sm:h-[490px] w-full cursor-pointer"
           >
             <div className="grid grid-cols-4 grid-rows-4 w-full h-full">
               {TILES.map((tile) => (
@@ -195,17 +194,24 @@ export function HeroSection() {
                     damping: 18,
                     delay: tile.idx * 0.02,
                   }}
-                  style={{
-                    backgroundImage: `url(${HERO_IMG})`,
-                    backgroundSize: "400% 400%",
-                    backgroundPosition: `${(tile.col / 3) * 100}% ${(tile.row / 3) * 100}%`,
-                  }}
-                  className="w-full h-full"
-                />
+                  className="relative w-full h-full overflow-hidden"
+                >
+                  <img
+                    src={HERO_IMG}
+                    alt=""
+                    style={{
+                      width: "400%",
+                      height: "400%",
+                      left: `-${tile.col * 100}%`,
+                      top: `-${tile.row * 100}%`,
+                    }}
+                    className="absolute max-w-none object-cover object-top pointer-events-none"
+                  />
+                </motion.div>
               ))}
             </div>
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
 
             {/* Top Floating Badge */}
             <div className="absolute top-4 left-4 glass-panel rounded-full px-3.5 py-1.5 flex items-center gap-2 z-10">
@@ -216,15 +222,15 @@ export function HeroSection() {
             <motion.div
               animate={{ y: [0, -4, 0] }}
               transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute bottom-5 left-5 right-5 glass-panel rounded-2xl p-4 space-y-2 z-10"
+              className="absolute bottom-4 left-4 right-4 glass-panel rounded-2xl p-3.5 space-y-1 z-10"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-lime">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-lime">
                   Verified Member Result
                 </span>
-                <span className="text-xs text-white/80">12-Week Block</span>
+                <span className="text-[11px] text-white/80">12-Week Block</span>
               </div>
-              <p className="text-sm font-bold text-white">
+              <p className="text-xs sm:text-sm font-bold text-white">
                 &ldquo;Dropped 5.4 kg while adding +20 kg to my squat using the FitSphere Diet Planner &amp; 4-day split.&rdquo;
               </p>
             </motion.div>

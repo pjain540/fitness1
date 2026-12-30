@@ -6,34 +6,34 @@ import { Badge } from "@/components/ui/badge";
 
 const SLIDES = [
   {
-    title: "Olympic Strength Floor",
+    title: "Free Weights & Strength Floor",
     tag: "Strength",
-    src: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&h=500&fit=crop",
+    src: "/images/hero-indian-gym.jpg",
   },
   {
-    title: "Metabolic Conditioning",
-    tag: "HIIT",
-    src: "https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=700&h=500&fit=crop",
+    title: "Barbell & Squat Zone",
+    tag: "Power",
+    src: "/images/gym-squats.jpg",
   },
   {
-    title: "Hypertrophy Coaching",
+    title: "Dumbbell & Bench Bay",
     tag: "Muscle",
-    src: "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700&h=500&fit=crop",
+    src: "/images/gym-dumbbells.jpg",
   },
   {
-    title: "1-on-1 Form Precision",
+    title: "1-on-1 Personal Coaching",
     tag: "Coaching",
-    src: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=700&h=500&fit=crop",
+    src: "/images/gym-coaching.jpg",
   },
   {
-    title: "Mobility & Recovery",
-    tag: "Recovery",
-    src: "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=700&h=500&fit=crop",
+    title: "Battle Ropes & Kettlebells",
+    tag: "HIIT",
+    src: "/images/gym-ropes.jpg",
   },
   {
-    title: "Endurance & Sprint Bay",
+    title: "Cardio & Spin Zone",
     tag: "Cardio",
-    src: "https://images.unsplash.com/photo-1534258936925-c58bed479fcb?w=700&h=500&fit=crop",
+    src: "/images/gym-cardio.jpg",
   },
 ];
 
@@ -50,7 +50,7 @@ export function ContinuousImageSlider() {
           </h2>
         </div>
         <p className="text-xs sm:text-sm text-muted-foreground">
-          Continuous studio highlights • Strength, conditioning &amp; recovery
+          Every zone built for real progress — from heavy lifts to active recovery
         </p>
       </div>
 
@@ -76,7 +76,7 @@ export function ContinuousImageSlider() {
               <img
                 src={slide.src}
                 alt={slide.title}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
               <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between">

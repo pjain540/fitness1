@@ -1,56 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageBanner } from "@/components/layout/PageBanner";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-
-const PLANS = [
-  {
-    name: "Starter",
-    priceMonthly: 999,
-    priceYearly: 799,
-    desc: "Essential gym access & foundational training plans.",
-    features: [
-      "Full Gym Floor Access",
-      "Curated Workout Protocols",
-      "Locker & Recovery Lounge",
-      "Monthly Fitness Assessment",
-    ],
-    popular: false,
-  },
-  {
-    name: "Pro",
-    priceMonthly: 1999,
-    priceYearly: 1599,
-    desc: "Unlimited classes, smart tracking & challenges.",
-    features: [
-      "Everything in Starter",
-      "Unlimited Group HIIT & Mobility",
-      "Community Challenges & Events",
-      "1 Trainer Check-in / Month",
-    ],
-    popular: true,
-  },
-  {
-    name: "Elite AI",
-    priceMonthly: 3499,
-    priceYearly: 2799,
-    desc: "Personalized coaching, nutrition & priority perks.",
-    features: [
-      "Everything in Pro",
-      "2x 1-on-1 Coaching Sessions / Mo",
-      "Custom Macro & Meal Blueprint",
-      "24/7 Priority Studio Access",
-    ],
-    popular: false,
-  },
-];
+import { PricingGrid } from "@/components/membership/PricingGrid";
 
 export default function MembershipPage() {
   const [annual, setAnnual] = useState(true);
@@ -61,7 +19,9 @@ export default function MembershipPage() {
   const handleJoin = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedPlan || !email.trim()) return;
-    setJoinedMsg(`Pass reserved for the ${selectedPlan} plan! Check ${email} for onboarding details.`);
+    setJoinedMsg(
+      `Pass reserved for the ${selectedPlan} plan! Check ${email} for onboarding details.`
+    );
     setSelectedPlan(null);
     setEmail("");
   };
@@ -100,51 +60,14 @@ export default function MembershipPage() {
         }
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-12 space-y-12">
-
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-12 space-y-10">
         {joinedMsg && (
           <div className="max-w-2xl mx-auto p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 text-sm font-semibold flex items-center gap-2">
             <CheckCircle2 className="h-5 w-5 shrink-0" /> {joinedMsg}
           </div>
         )}
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {PLANS.map((plan) => (
-            <Card
-              key={plan.name}
-              className={plan.popular ? "border-lime lime-glow" : ""}
-            >
-              <CardHeader>
-                <div className="flex justify-between items-center">
-                  <CardTitle className="text-xl">{plan.name}</CardTitle>
-                  {plan.popular && <Badge variant="default">Most Popular</Badge>}
-                </div>
-                <p className="text-sm text-muted-foreground pt-1">{plan.desc}</p>
-                <p className="text-4xl font-black pt-4">
-                  ₹{(annual ? plan.priceYearly : plan.priceMonthly).toLocaleString("en-IN")}
-                  <span className="text-sm font-normal text-muted-foreground">/mo</span>
-                </p>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <ul className="space-y-3 text-sm">
-                  {plan.features.map((f) => (
-                    <li key={f} className="flex items-center gap-2.5">
-                      <Check className="h-4 w-4 text-lime shrink-0" />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Button
-                  variant={plan.popular ? "default" : "secondary"}
-                  className="w-full"
-                  onClick={() => setSelectedPlan(plan.name)}
-                >
-                  Choose {plan.name}
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <PricingGrid annual={annual} onSelectPlan={setSelectedPlan} />
 
         {selectedPlan && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">

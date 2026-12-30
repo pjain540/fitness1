@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { Mail, Phone, Dumbbell } from "lucide-react";
 
 const SOCIALS = [
   {
@@ -47,35 +48,155 @@ const SOCIALS = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border py-10 bg-card/40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-muted-foreground">
-        <div className="flex items-center gap-2">
-          <span className="font-bold text-foreground">FitSphere</span>
-          <span>• © {new Date().getFullYear()} All rights reserved.</span>
+    <footer className="border-t border-border bg-card/40 pt-14 pb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+        {/* 5-Column Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-4">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <div className="h-10 w-10 rounded-xl bg-lime text-lime-fg flex items-center justify-center">
+                <Dumbbell className="h-5 w-5" />
+              </div>
+              <div>
+                <span className="font-black text-lg tracking-tight block leading-none">
+                  FITSPHERE
+                </span>
+                <span className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">
+                  India
+                </span>
+              </div>
+            </Link>
+
+            <p className="text-sm text-muted-foreground max-w-xs leading-relaxed">
+              Strength, conditioning, smart diet planning, and recovery studio built for daily consistency.
+            </p>
+
+            <div className="space-y-2 text-xs text-muted-foreground pt-1">
+              <p className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 text-lime shrink-0" />
+                <span>hello@fitsphere.ai</span>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 text-lime shrink-0" />
+                <span>+91 731 402 8910</span>
+              </p>
+            </div>
+          </div>
+
+          {/* Studio */}
+          <div className="lg:col-span-2 space-y-4">
+            <div className="space-y-1.5">
+              <h4 className="font-bold text-sm">Studio</h4>
+              <div className="h-0.5 w-6 bg-lime rounded-full" />
+            </div>
+            <ul className="space-y-2.5 text-xs text-muted-foreground">
+              <li>Vijay Nagar — AB Road</li>
+              <li>Indore, Madhya Pradesh</li>
+              <li>Open 5:00 AM – 11:00 PM</li>
+              <li>Free Parking &amp; Metro</li>
+            </ul>
+          </div>
+
+          {/* Programs */}
+          <div className="lg:col-span-2 space-y-4">
+            <div className="space-y-1.5">
+              <h4 className="font-bold text-sm">Programs</h4>
+              <div className="h-0.5 w-6 bg-lime rounded-full" />
+            </div>
+            <ul className="space-y-2.5 text-xs text-muted-foreground">
+              <li>
+                <Link href="/programs" className="hover:text-foreground transition-colors">
+                  Strength &amp; Hypertrophy
+                </Link>
+              </li>
+              <li>
+                <Link href="/programs" className="hover:text-foreground transition-colors">
+                  Metabolic Conditioning
+                </Link>
+              </li>
+              <li>
+                <Link href="/planner" className="hover:text-foreground transition-colors">
+                  Smart Diet Planner
+                </Link>
+              </li>
+              <li>
+                <Link href="/trainers" className="hover:text-foreground transition-colors">
+                  1-on-1 Personal Training
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Explore */}
+          <div className="lg:col-span-2 space-y-4">
+            <div className="space-y-1.5">
+              <h4 className="font-bold text-sm">Explore</h4>
+              <div className="h-0.5 w-6 bg-lime rounded-full" />
+            </div>
+            <ul className="space-y-2.5 text-xs text-muted-foreground">
+              <li>
+                <Link href="/#gallery" className="hover:text-foreground transition-colors">
+                  Studio Gallery
+                </Link>
+              </li>
+              <li>
+                <Link href="/#reviews" className="hover:text-foreground transition-colors">
+                  Google Reviews
+                </Link>
+              </li>
+              <li>
+                <Link href="/membership" className="hover:text-foreground transition-colors">
+                  Memberships
+                </Link>
+              </li>
+              <li>
+                <Link href="/planner" className="hover:text-foreground transition-colors">
+                  Fitness Q&amp;A
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Connect */}
+          <div className="lg:col-span-2 space-y-4">
+            <div className="space-y-1.5">
+              <h4 className="font-bold text-sm">Connect</h4>
+              <div className="h-0.5 w-6 bg-lime rounded-full" />
+            </div>
+            <ul className="space-y-2.5 text-xs text-muted-foreground">
+              <li>
+                <Link href="/contact" className="hover:text-foreground transition-colors">
+                  Book Free Tour
+                </Link>
+              </li>
+              <li>
+                <Link href="/trainers" className="hover:text-foreground transition-colors">
+                  Our Trainers
+                </Link>
+              </li>
+            </ul>
+            <div className="flex items-center gap-2 pt-1">
+              {SOCIALS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={item.label}
+                  className="h-9 w-9 rounded-full border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-lime hover:border-lime hover:-translate-y-0.5 transition-all duration-200"
+                >
+                  {item.svg}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-5">
-          <Link href="/" className="hover:text-foreground transition-colors">Home</Link>
-          <Link href="/programs" className="hover:text-foreground transition-colors">Programs</Link>
-          <Link href="/planner" className="hover:text-foreground transition-colors">Diet &amp; Planner</Link>
-          <Link href="/trainers" className="hover:text-foreground transition-colors">Trainers</Link>
-          <Link href="/membership" className="hover:text-foreground transition-colors">Membership</Link>
-          <Link href="/contact" className="hover:text-foreground transition-colors">Contact</Link>
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          {SOCIALS.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={item.label}
-              className="h-9 w-9 rounded-xl border border-border bg-card flex items-center justify-center text-muted-foreground hover:text-lime hover:border-lime hover:-translate-y-0.5 transition-all duration-200"
-            >
-              {item.svg}
-            </a>
-          ))}
+        {/* Bottom Copyright Row */}
+        <div className="pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+          <p>© {new Date().getFullYear()} FitSphere. All rights reserved in India.</p>
+          <p>Indore Flagship Studio • Strength &amp; Nutrition</p>
         </div>
       </div>
     </footer>

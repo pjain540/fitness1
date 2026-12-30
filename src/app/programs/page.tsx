@@ -135,7 +135,7 @@ export default function ProgramsPage() {
                 <img
                   src={ex.videoThumbnail}
                   alt={ex.name}
-                  className="h-44 w-full object-cover"
+                  className="h-44 w-full object-cover object-top"
                 />
                 <CardContent className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div className="space-y-1.5">

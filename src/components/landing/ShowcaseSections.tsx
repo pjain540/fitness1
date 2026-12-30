@@ -21,12 +21,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { INITIAL_ROUTINES, TRAINERS, INITIAL_CHALLENGES, EXERCISES } from "@/data/mockData";
-import { Progress } from "@/components/ui/progress";
+import { PricingGrid } from "@/components/membership/PricingGrid";
 
 const PROTOCOL_IMAGES: Record<string, string> = {
-  "rt-1": "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=800&h=500&fit=crop",
-  "rt-2": "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800&h=500&fit=crop",
-  "rt-3": "https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=800&h=500&fit=crop",
+  "rt-1": "/images/gym-dumbbells.jpg",
+  "rt-2": "/images/gym-squats.jpg",
+  "rt-3": "/images/gym-ropes.jpg",
 };
 
 const PLANS = [
@@ -180,7 +180,7 @@ export function ShowcaseSections() {
               <img
                 src={PROTOCOL_IMAGES[activeProtocol.id] || PROTOCOL_IMAGES["rt-1"]}
                 alt={activeProtocol.title}
-                className="absolute inset-0 w-full h-full object-cover transition-all duration-500"
+                className="absolute inset-0 w-full h-full object-cover object-top transition-all duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/15" />
 
@@ -259,7 +259,7 @@ export function ShowcaseSections() {
                 <img
                   src={tr.avatar}
                   alt={tr.name}
-                  className="h-52 w-full object-cover"
+                  className="h-52 w-full object-cover object-top"
                 />
                 <CardContent className="p-5 space-y-3">
                   <div className="flex items-center justify-between">
@@ -294,7 +294,7 @@ export function ShowcaseSections() {
       {/* Interactive Community Challenges with Theme-Aware Moving Background & Overlay */}
       <section className="relative overflow-hidden py-20 border-t border-border bg-background text-foreground">
         <motion.img
-          src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1600&h=900&fit=crop"
+          src="/images/gym-squats.jpg"
           alt="Athletes training in gym"
           animate={{ scale: [1, 1.12, 1], x: [0, -28, 0] }}
           transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
@@ -517,44 +517,7 @@ export function ShowcaseSections() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {PLANS.map((plan) => (
-              <Card
-                key={plan.name}
-                className={plan.popular ? "border-lime lime-glow relative" : ""}
-              >
-                <CardHeader>
-                  <div className="flex justify-between items-center">
-                    <CardTitle>{plan.name}</CardTitle>
-                    {plan.popular && <Badge variant="default">Most Popular</Badge>}
-                  </div>
-                  <p className="text-sm text-muted-foreground pt-1">{plan.desc}</p>
-                  <p className="text-4xl font-black pt-3">
-                    ₹{(annual ? plan.priceYearly : plan.priceMonthly).toLocaleString("en-IN")}
-                    <span className="text-sm font-normal text-muted-foreground">/mo</span>
-                  </p>
-                </CardHeader>
-                <CardContent className="space-y-5">
-                  <ul className="space-y-2.5 text-sm">
-                    {plan.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2">
-                        <Check className="h-4 w-4 text-lime shrink-0" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link href="/membership" className="block">
-                    <Button
-                      variant={plan.popular ? "default" : "secondary"}
-                      className="w-full"
-                    >
-                      Get Started
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <PricingGrid annual={annual} />
         </div>
       </section>
 
@@ -599,9 +562,9 @@ export function ShowcaseSections() {
             <div className="space-y-4">
               <div className="group relative h-56 rounded-2xl overflow-hidden border border-border">
                 <img
-                  src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&h=600&fit=crop"
+                  src="/images/hero-indian-gym.jpg"
                   alt="Strength Floor"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                 <span className="absolute bottom-3 left-3 text-xs font-bold text-white">
@@ -610,13 +573,13 @@ export function ShowcaseSections() {
               </div>
               <div className="group relative h-40 rounded-2xl overflow-hidden border border-border">
                 <img
-                  src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=700&h=500&fit=crop"
-                  alt="Recovery Lounge"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  src="/images/gym-cardio.jpg"
+                  alt="Cardio & Conditioning"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                 <span className="absolute bottom-3 left-3 text-xs font-bold text-lime">
-                  Mobility &amp; Recovery
+                  Cardio &amp; Stamina
                 </span>
               </div>
             </div>
@@ -624,20 +587,20 @@ export function ShowcaseSections() {
             <div className="space-y-4 pt-6">
               <div className="group relative h-40 rounded-2xl overflow-hidden border border-border">
                 <img
-                  src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=700&h=500&fit=crop"
-                  alt="HIIT Turf"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  src="/images/gym-squats.jpg"
+                  alt="Barbell Zone"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                 <span className="absolute bottom-3 left-3 text-xs font-bold text-orange">
-                  Conditioning Turf
+                  Barbell &amp; Squats
                 </span>
               </div>
               <div className="group relative h-56 rounded-2xl overflow-hidden border border-border">
                 <img
-                  src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=700&h=600&fit=crop"
+                  src="/images/gym-coaching.jpg"
                   alt="1-on-1 Coaching"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
                 <span className="absolute bottom-3 left-3 text-xs font-bold text-white">
